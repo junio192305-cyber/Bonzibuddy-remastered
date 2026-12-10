@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BonziBuddy Remastered — Download Oficial para Windows</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --win-bg: #c0c0c0;
+      --win-light: #ffffff;
+      --win-mid: #dfdfdf;
+      --win-dark: #808080;
+      --win-darker: #000000;
+      --win-blue: #000080;
+      --win-blue-light: #1084d0;
+      --bonzi-purple: #7d37b9;
+      --bonzi-dark: #5a2090;
+      --bonzi-soft: #f5e6ff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Tahoma", "Verdana", "MS Sans Serif", sans-serif;
+      background-color: #008080;
+      background-image:
+        radial-gradient(rgba(125, 55, 185, 0.22) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: #111111;
+      overflow-x: hidden;
+      padding-bottom: 56px;
+    }
+
+    .win-window {
+      background-color: var(--win-bg);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      box-shadow:
+        inset 1px 1px 0 var(--win-mid),
+        inset -1px -1px 0 var(--win-dark),
+        4px 4px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .win-inset {
+      background-color: #ffffff;
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-darker);
+    }
+
+    .win-panel {
+      background-color: #d4d0c8;
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+    }
+
+    .win-titlebar {
+      background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+      color: #ffffff;
+      font-weight: bold;
+      letter-spacing: 0.2px;
+    }
+
+    .win-titlebar-purple {
+      background: linear-gradient(90deg, #5a2090 0%, #7d37b9 100%);
+      color: #ffffff;
+      font-weight: bold;
+      letter-spacing: 0.2px;
+    }
+
+    .win-btn {
+      background-color: var(--win-bg);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      box-shadow: inset -1px -1px 0 var(--win-dark), inset 1px 1px 0 var(--win-mid);
+      color: #000000;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .win-btn:hover {
+      background-color: #cecece;
+    }
+
+    .win-btn:active {
+      border-top: 2px solid var(--win-darker);
+      border-left: 2px solid var(--win-darker);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-dark);
+      transform: translate(1px, 1px);
+    }
+
+    .win-btn-purple {
+      background: linear-gradient(180deg, #8e44d1 0%, #6b28a8 100%);
+      border-top: 2px solid #d7b2ff;
+      border-left: 2px solid #d7b2ff;
+      border-right: 2px solid #2e0d4d;
+      border-bottom: 2px solid #2e0d4d;
+      color: #ffffff;
+      text-shadow: 1px 1px 0 #2e0d4d;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .win-btn-purple:hover {
+      background: linear-gradient(180deg, #9b52de 0%, #7831b8 100%);
+    }
+
+    .win-btn-purple:active {
+      border-top: 2px solid #2e0d4d;
+      border-left: 2px solid #2e0d4d;
+      border-right: 2px solid #d7b2ff;
+      border-bottom: 2px solid #d7b2ff;
+      transform: translate(1px, 1px);
+    }
+
+    .win-ctrl {
+      width: 20px;
+      height: 18px;
+      font-size: 11px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .speech-bubble {
+      background: #ffffee;
+      border: 2px solid #412855;
+      border-radius: 14px;
+      position: relative;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -11px;
+      left: 42px;
+      width: 16px;
+      height: 16px;
+      background: #ffffee;
+      border-right: 2px solid #412855;
+      border-bottom: 2px solid #412855;
+      transform: rotate(45deg);
+    }
+
+    #monkey-svg {
+      transition: transform 0.2s ease;
+      transform-origin: center bottom;
+    }
+
+    @keyframes monkey-breathe {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      50% { transform: scaleY(1.018) scaleX(0.99); }
+    }
+
+    @keyframes monkey-jump {
+      0%   { transform: translateY(0) scaleY(1) scaleX(1); }
+      18%  { transform: translateY(6px) scaleY(0.86) scaleX(1.1); }
+      50%  { transform: translateY(-42px) scaleY(1.08) scaleX(0.95); }
+      82%  { transform: translateY(4px) scaleY(0.88) scaleX(1.08); }
+      100% { transform: translateY(0) scaleY(1) scaleX(1); }
+    }
+
+    @keyframes monkey-dance {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(-9deg) translateY(-8px); }
+      50% { transform: rotate(0deg) translateY(0); }
+      75% { transform: rotate(9deg) translateY(-8px); }
+    }
+
+    @keyframes arm-wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-28deg); }
+      50% { transform: rotate(12deg); }
+      75% { transform: rotate(-24deg); }
+    }
+
+    @keyframes float-note {
+      0% { opacity: 0; transform: translateY(10px) scale(0.8); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-38px) scale(1.15); }
+    }
+
+    @keyframes sparkle-pop {
+      0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+    }
+
+    .anim-idle {
+      animation: monkey-breathe 2.6s ease-in-out infinite;
+    }
+
+    .anim-jump {
+      animation: monkey-jump 0.85s ease-in-out 2;
+    }
+
+    .anim-dance {
+      animation: monkey-dance 0.65s ease-in-out 4;
+    }
+
+    .arm-waving {
+      transform-origin: 172px 190px;
+      animation: arm-wave 0.55s ease-in-out 4;
+    }
+
+    .note-float {
+      animation: float-note 1.4s ease-out infinite;
+    }
+
+    .sparkle-anim {
+      animation: sparkle-pop 0.7s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .kbd-key {
+      background: #e8e8e8;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      padding: 2px 8px;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+
+    /* Menu de contexto do personagem */
+    #bonzi-context-menu {
+      position: fixed;
+      z-index: 60;
+      width: 230px;
+      display: none;
+    }
+
+    .ctx-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #141414;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .ctx-item:hover {
+      background: #000080;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Barra de Navegação Superior -->
+  <header class="sticky top-0 z-40 win-panel px-2 sm:px-4 py-1.5 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <a href="#inicio" class="flex items-center gap-2 font-bold text-sm sm:text-base text-[#000080] hover:underline">
+        <span class="inline-flex items-center justify-center w-7 h-7 bg-[#7d37b9] text-white border border-black text-base shadow-sm">🐵</span>
+        <span>BonziBuddy Remastered</span>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-1 sm:gap-2 text-xs sm:text-sm">
+        <a href="#inicio" class="win-btn px-2.5 py-1.5">Início</a>
+        <a href="#recursos" class="win-btn px-2.5 py-1.5">Recursos</a>
+        <a href="#como-usar" class="win-btn px-2.5 py-1.5">Como Usar</a>
+        <a href="#requisitos" class="win-btn px-2.5 py-1.5">Requisitos</a>
+        <a href="https://www.mediafire.com/file/kaf8gn977j5berj/BonziBuddy_Remastered.exe/file"
+           target="_blank" rel="noopener noreferrer"
+           class="win-btn-purple px-3 py-1.5 font-bold">
+          ⬇ Download Grátis
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 py-6 sm:py-8 space-y-8">
+
+    <!-- 1. BANNER PRINCIPAL E PRÉVIA INTERATIVA -->
+    <section id="inicio" class="win-window">
+      <div class="win-titlebar-purple px-2.5 py-1.5 flex items-center justify-between text-xs sm:text-sm">
+        <div class="flex items-center gap-2 truncate">
+          <span>💿</span>
+          <span class="truncate">BonziBuddy_Remastered.exe — Assistente para Windows</span>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <span class="win-btn win-ctrl" aria-hidden="true">_</span>
+          <span class="win-btn win-ctrl" aria-hidden="true">□</span>
+          <span class="win-btn win-ctrl" aria-hidden="true">×</span>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Coluna Esquerda: Título, Slogan e Botão de Download -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-bold bg-[#f5e6ff] text-[#5a2090] border border-[#7d37b9]">
+            <span>DOWNLOAD OFICIAL PARA WINDOWS</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1c0c2b] leading-tight">
+            BonziBuddy Remastered
+          </h1>
+
+          <p class="text-base sm:text-lg font-bold text-[#000080]">
+            Seu novo amigo e assistente na área de trabalho do Windows!
+          </p>
+
+          <p class="text-sm sm:text-base text-gray-800 leading-relaxed">
+            Converse, ouça piadas, receba avisos de downloads e divirta-se com animações exclusivas direto na sua tela.
+            O BonziBuddy Remastered fala em português usando a voz do Windows (SAPI), lembra das suas respostas localmente
+            e acompanha o que você faz no computador — tudo de forma gratuita e 100% offline.
+          </p>
+
+          <!-- Informações rápidas do arquivo -->
+          <div class="win-inset p-3 bg-[#f9f9f9] grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div>
+              <span class="text-gray-600 block">Arquivo:</span>
+              <strong class="text-black break-all">BonziBuddy_Remastered.exe</strong>
+            </div>
+            <div>
+              <span class="text-gray-600 block">Sistema:</span>
+              <strong class="text-black">Windows</strong>
+            </div>
+            <div>
+              <span class="text-gray-600 block">Idioma:</span>
+              <strong class="text-black">Português (BR)</strong>
+            </div>
+            <div>
+              <span class="text-gray-600 block">Licença:</span>
+              <strong class="text-[#006400]">Grátis</strong>
+            </div>
+          </div>
+
+          <!-- Botões Principais -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a href="https://www.mediafire.com/file/kaf8gn977j5berj/BonziBuddy_Remastered.exe/file"
+               target="_blank" rel="noopener noreferrer"
+               class="win-btn-purple px-6 py-3.5 text-base sm:text-lg font-bold flex items-center justify-center gap-2.5">
+              <span class="text-xl">💾</span>
+              <span>Baixar BonziBuddy Remastered (.EXE)</span>
+            </a>
+            <a href="#recursos" class="win-btn px-4 py-3.5 text-sm font-bold text-center">
+              Ver Recursos
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Demonstração Interativa -->
+        <div id="testar" class="lg:col-span-5">
+          <div class="win-inset p-4 bg-gradient-to-b from-[#e6f7f7] to-[#f5e6ff] flex flex-col items-center">
+            <div class="w-full flex items-center justify-between text-xs text-[#5a2090] font-bold mb-2">
+              <span>▶ Testar o BonziBuddy</span>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none win-btn px-2 py-1 text-[11px]">
+                <input id="voice-toggle" type="checkbox" class="accent-[#7d37b9]" />
+                <span>🔊 Ativar voz</span>
+              </label>
+            </div>
+
+            <!-- Balão de Fala -->
+            <div class="speech-bubble w-full max-w-[260px] px-3.5 py-2.5 mb-3 text-center text-xs sm:text-sm font-medium text-[#23192d] min-h-[58px] flex items-center justify-center">
+              <span id="bonzi-speech">Olá! Eu sou o BonziBuddy Remastered! Clique em mim para ouvir uma piada!</span>
+            </div>
+
+            <!-- SVG do Macaco Roxo Interativo -->
+            <button type="button" onclick="tellRandomJoke()" oncontextmenu="showContextMenu(event)"
+              title="Clique esquerdo para piada | Clique direito para menu"
+              class="focus:outline-none cursor-pointer bg-transparent border-0 p-0 my-1">
+              <svg id="monkey-svg" class="anim-idle w-48 h-52 sm:w-52 sm:h-56 drop-shadow-md" viewBox="0 0 250 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BonziBuddy Remastered interativo">
+                <!-- Cauda -->
+                <path d="M 165 255 Q 225 275 210 218" fill="none" stroke="#6928a0" stroke-width="11" stroke-linecap="round" />
+
+                <!-- Orelhas -->
+                <circle cx="75" cy="86" r="36" fill="#7d37b9" stroke="#37194b" stroke-width="3" />
+                <circle cx="175" cy="86" r="36" fill="#7d37b9" stroke="#37194b" stroke-width="3" />
+                <circle cx="77" cy="86" r="24" fill="#eb9baf" stroke="#37194b" stroke-width="2" />
+                <circle cx="173" cy="86" r="24" fill="#eb9baf" stroke="#37194b" stroke-width="2" />
+
+                <!-- Cabeça -->
+                <ellipse cx="125" cy="102" rx="70" ry="74" fill="#7d37b9" stroke="#37194b" stroke-width="3" />
+
+                <!-- Rosto bege -->
+                <ellipse cx="125" cy="116" rx="48" ry="43" fill="#f6cfa9" stroke="#37194b" stroke-width="2.5" />
+
+                <!-- Olhos abertos -->
+                <g id="eyes-open">
+                  <ellipse cx="102" cy="103" rx="10" ry="12" fill="#ffffff" stroke="#37194b" stroke-width="2" />
+                  <ellipse cx="148" cy="103" rx="10" ry="12" fill="#ffffff" stroke="#37194b" stroke-width="2" />
+                  <circle cx="104" cy="104" r="4.5" fill="#19141e" />
+                  <circle cx="150" cy="104" r="4.5" fill="#19141e" />
+                  <circle cx="105.5" cy="102" r="1.5" fill="#ffffff" />
+                  <circle cx="151.5" cy="102" r="1.5" fill="#ffffff" />
+                </g>
+
+                <!-- Olhos fechados -->
+                <g id="eyes-closed" style="display: none;">
+                  <line x1="92" y1="104" x2="112" y2="104" stroke="#4b2346" stroke-width="3.5" stroke-linecap="round" />
+                  <line x1="138" y1="104" x2="158" y2="104" stroke="#4b2346" stroke-width="3.5" stroke-linecap="round" />
+                </g>
+
+                <!-- Nariz -->
+                <ellipse cx="125" cy="123" rx="10" ry="7.5" fill="#693246" />
+
+                <!-- Sorriso -->
+                <path d="M 105 133 Q 125 152 145 133" fill="none" stroke="#5f2337" stroke-width="3.5" stroke-linecap="round" />
+
+                <!-- Corpo -->
+                <ellipse cx="125" cy="222" rx="57" ry="62" fill="#732daf" stroke="#37194b" stroke-width="3" />
+
+                <!-- Braço Esquerdo -->
+                <g id="arm-left">
+                  <path d="M 78 190 Q 52 208 38 228" fill="none" stroke="#732daf" stroke-width="18" stroke-linecap="round" />
+                  <circle cx="36" cy="230" r="14" fill="#f6cfa9" stroke="#37194b" stroke-width="2.5" />
+                </g>
+
+                <!-- Braço Direito -->
+                <g id="arm-right">
+                  <path d="M 172 190 Q 196 208 210 226" fill="none" stroke="#732daf" stroke-width="18" stroke-linecap="round" />
+                  <circle cx="212" cy="228" r="14" fill="#f6cfa9" stroke="#37194b" stroke-width="2.5" />
+                </g>
+
+                <!-- Barriga -->
+                <ellipse cx="125" cy="226" rx="34" ry="42" fill="#ebbe9b" stroke="#37194b" stroke-width="2.5" />
+
+                <!-- Gravata Vermelha -->
+                <polygon points="125,184 114,202 125,213 136,202" fill="#dc2337" stroke="#5a142d" stroke-width="1.8" />
+                <polygon points="125,213 114,249 136,249" fill="#dc2337" stroke="#5a142d" stroke-width="1.8" />
+
+                <!-- Pés -->
+                <ellipse cx="95" cy="278" rx="24" ry="14" fill="#552382" stroke="#37194b" stroke-width="2.5" />
+                <ellipse cx="155" cy="278" rx="24" ry="14" fill="#552382" stroke="#37194b" stroke-width="2.5" />
+
+                <!-- Acessório: Banana -->
+                <g id="prop-banana" style="display: none;">
+                  <path d="M 192 222 Q 168 188 188 158" fill="none" stroke="#6e4b0f" stroke-width="16" stroke-linecap="round" />
+                  <path d="M 192 222 Q 168 188 188 158" fill="none" stroke="#fadc37" stroke-width="10" stroke-linecap="round" />
+                  <circle cx="188" cy="157" r="4" fill="#6e4b0f" />
+                </g>
+
+                <!-- Acessório: Notas Musicais -->
+                <g id="prop-notes" style="display: none;">
+                  <text x="18" y="135" font-size="24" class="note-float" fill="#ff5aa5">♪</text>
+                  <text x="208" y="120" font-size="26" class="note-float" style="animation-delay: 0.4s;" fill="#2ea8ff">♫</text>
+                  <text x="26" y="75" font-size="20" class="note-float" style="animation-delay: 0.8s;" fill="#f5b800">♪</text>
+                </g>
+
+                <!-- Acessório: Varinha Mágica -->
+                <g id="prop-magic" style="display: none;">
+                  <line x1="212" y1="224" x2="232" y2="160" stroke="#23192d" stroke-width="5" stroke-linecap="round" />
+                  <line x1="226" y1="178" x2="232" y2="160" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+                  <text x="218" y="148" font-size="22" class="sparkle-anim" fill="#ffd700">✦</text>
+                  <text x="195" y="136" font-size="16" class="sparkle-anim" style="animation-delay: 0.25s;" fill="#ffffff">✦</text>
+                  <text x="228" y="128" font-size="18" class="sparkle-anim" style="animation-delay: 0.45s;" fill="#ff85d0">★</text>
+                </g>
+              </svg>
+            </button>
+
+            <!-- Botões de ação da prévia -->
+            <div class="w-full grid grid-cols-3 gap-1.5 mt-2">
+              <button type="button" onclick="tellRandomJoke()" class="win-btn py-1.5 px-1 text-[11px] font-bold">😄 Piada</button>
+              <button type="button" onclick="triggerAnim('wave')" class="win-btn py-1.5 px-1 text-[11px] font-bold">👋 Acenar</button>
+              <button type="button" onclick="triggerAnim('jump')" class="win-btn py-1.5 px-1 text-[11px] font-bold">🦘 Pular</button>
+              <button type="button" onclick="triggerAnim('banana')" class="win-btn py-1.5 px-1 text-[11px] font-bold">🍌 Banana</button>
+              <button type="button" onclick="triggerAnim('dance')" class="win-btn py-1.5 px-1 text-[11px] font-bold">🎵 Dançar</button>
+              <button type="button" onclick="triggerAnim('magic')" class="win-btn py-1.5 px-1 text-[11px] font-bold">✨ Mágica</button>
+            </div>
+            <p class="text-[11px] text-gray-600 mt-2 text-center">
+              Clique esquerdo no macaco para piadas ou <strong>clique direito</strong> para abrir o menu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. O QUE ELE FAZ (RECURSOS) -->
+    <section id="recursos" class="win-window">
+      <div class="win-titlebar px-2.5 py-1.5 flex items-center justify-between text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span>📂</span>
+          <span>O que ele faz — Recursos do BonziBuddy Remastered</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="win-btn win-ctrl" aria-hidden="true">?</span>
+          <span class="win-btn win-ctrl" aria-hidden="true">×</span>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="win-panel p-4 flex flex-col gap-2">
+          <div class="flex items-center gap-2 text-[#5a2090] font-bold text-base">
+            <span class="text-xl">🔊</span>
+            <h2>Voz em Português (SAPI)</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+            Fala com você em português usando a síntese de voz nativa do Windows (SAPI). Ele conta piadas, informa as horas e a data atual, abre sua pasta Downloads, faz pesquisas na internet e cria lembretes de 1 minuto.
+          </p>
+        </article>
+
+        <article class="win-panel p-4 flex flex-col gap-2">
+          <div class="flex items-center gap-2 text-[#5a2090] font-bold text-base">
+            <span class="text-xl">💬</span>
+            <h2>Conversa de Verdade</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+            Faz perguntas sobre você (nome, jogo favorito, comida, cor, música, cidade e mais) e lembra das suas respostas nas próximas conversas. Tudo fica salvo apenas no seu PC em
+            <code class="text-[11px] bg-white px-1 border border-gray-400 break-all">%APPDATA%\BonziBuddyRemastered\respostas.txt</code>, sem enviar nada para a internet.
+          </p>
+        </article>
+
+        <article class="win-panel p-4 flex flex-col gap-2">
+          <div class="flex items-center gap-2 text-[#5a2090] font-bold text-base">
+            <span class="text-xl">⚡</span>
+            <h2>Reage ao que você faz no PC</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+            Comenta programas abertos (navegadores, Minecraft, Bloco de Notas, Spotify, Discord, Steam e outros), avisa quando um download termina, reage aos resultados da Calculadora e percebe quando você conecta ou remove um pen drive.
+          </p>
+        </article>
+
+        <article class="win-panel p-4 flex flex-col gap-2 md:col-span-2 lg:col-span-3">
+          <div class="flex items-center gap-2 text-[#5a2090] font-bold text-base">
+            <span class="text-xl">🎭</span>
+            <h2>7 Animações Próprias</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+            O BonziBuddy Remastered se movimenta pela tela e executa 7 animações completas:
+            <strong>aceno, pulo, truque com bola, comendo banana, dança com notas musicais, malabarismo e varinha mágica</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. COMO USAR E CONTROLES -->
+    <section id="como-usar" class="win-window">
+      <div class="win-titlebar px-2.5 py-1.5 flex items-center justify-between text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span>📖</span>
+          <span>LeiaMe.txt — Como Usar e Controles</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="win-btn win-ctrl" aria-hidden="true">_</span>
+          <span class="win-btn win-ctrl" aria-hidden="true">×</span>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="win-inset p-3.5 flex items-start gap-3">
+            <span class="text-2xl">👆</span>
+            <div>
+              <h3 class="font-bold text-sm text-[#000080]">Clique esquerdo no macaco</h3>
+              <p class="text-xs sm:text-sm text-gray-700">Conta uma piada aleatória na hora.</p>
+            </div>
+          </div>
+
+          <div class="win-inset p-3.5 flex items-start gap-3">
+            <span class="text-2xl">✋</span>
+            <div>
+              <h3 class="font-bold text-sm text-[#000080]">Arrastar pelo balão de fala</h3>
+              <p class="text-xs sm:text-sm text-gray-700">Segure no balão de fala acima da cabeça dele para mover o Bonzi pela tela.</p>
+            </div>
+          </div>
+
+          <div class="win-inset p-3.5 flex items-start gap-3">
+            <span class="text-2xl">📋</span>
+            <div>
+              <h3 class="font-bold text-sm text-[#000080]">Clique direito no macaco</h3>
+              <p class="text-xs sm:text-sm text-gray-700">Abre o menu de opções (piadas, hora, data, conversar, Downloads, lembrete e ativar/desativar a inicialização junto com o Windows).</p>
+            </div>
+          </div>
+
+          <div class="win-inset p-3.5 flex items-start gap-3 bg-[#fff8dc]">
+            <span class="text-2xl">🚪</span>
+            <div>
+              <h3 class="font-bold text-sm text-[#8b0000]">Fechar o programa</h3>
+              <p class="text-xs sm:text-sm text-gray-800 mt-1">
+                Pressione <span class="kbd-key">CTRL</span> + <span class="kbd-key">ALT</span> + <span class="kbd-key">ESC</span>
+              </p>
+              <p class="text-xs text-gray-700 mt-1">
+                Ele se despede falando <em>"Adeus, até depois!"</em> e encerra o programa.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REQUISITOS E DOWNLOAD -->
+    <section id="requisitos" class="win-window">
+      <div class="win-titlebar px-2.5 py-1.5 flex items-center justify-between text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span>⚙️</span>
+          <span>Requisitos do Sistema e Download</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="win-btn win-ctrl" aria-hidden="true">_</span>
+          <span class="win-btn win-ctrl" aria-hidden="true">×</span>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-5">
+        <div class="win-inset overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#000080] text-white">
+                <th class="p-2.5 border-r border-gray-400">Item</th>
+                <th class="p-2.5">Especificação</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-300 bg-white">
+              <tr>
+                <td class="p-2.5 font-bold bg-[#efefef] border-r border-gray-300 w-1/3">Sistema Operacional</td>
+                <td class="p-2.5">Windows (executável nativo .exe)</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold bg-[#efefef] border-r border-gray-300">Áudio</td>
+                <td class="p-2.5">Placa de som para reprodução da voz do Windows (SAPI)</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold bg-[#efefef] border-r border-gray-300">Espaço em Disco</td>
+                <td class="p-2.5">Espaço mínimo em disco (arquivo único portátil)</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold bg-[#efefef] border-r border-gray-300">Conexão e Privacidade</td>
+                <td class="p-2.5">100% gratuito e offline — funciona sem internet e sem envio de dados</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold bg-[#efefef] border-r border-gray-300">Arquivo</td>
+                <td class="p-2.5 font-mono">BonziBuddy_Remastered.exe</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 win-panel p-4">
+          <div class="text-center sm:text-left">
+            <p class="font-bold text-sm sm:text-base text-[#000080]">Pronto para ter o BonziBuddy Remastered no seu PC?</p>
+            <p class="text-xs sm:text-sm text-gray-800">Baixe agora gratuitamente pelo MediaFire e execute direto no Windows.</p>
+          </div>
+          <a href="https://www.mediafire.com/file/kaf8gn977j5berj/BonziBuddy_Remastered.exe/file"
+             target="_blank" rel="noopener noreferrer"
+             class="win-btn-purple px-6 py-3 text-sm sm:text-base font-bold flex items-center gap-2 shrink-0">
+            <span>⬇</span>
+            <span>Download Grátis (.exe)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MENU DE CONTEXTO (CLIQUE DIREITO NO MACACO) -->
+  <div id="bonzi-context-menu" class="win-window">
+    <div class="win-titlebar px-2 py-1 text-[11px] font-mono tracking-wide">
+      BONZIBUDDY REMASTERED
+    </div>
+    <div class="py-1 bg-[#c0c0c0]">
+      <button type="button" class="ctx-item" onclick="contextMenuAction('joke')">* Conte uma piada</button>
+      <button type="button" class="ctx-item" onclick="contextMenuAction('time')">* Que horas são?</button>
+      <button type="button" class="ctx-item" onclick="contextMenuAction('date')">* Que dia é hoje?</button>
+      <hr class="my-1 border-gray-500" />
+      <button type="button" class="ctx-item" onclick="contextMenuAction('about')">* Sobre</button>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 win-panel px-2 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-xs">
+    <div class="truncate text-[#111111]">
+      © BonziBuddy Remastered — Assistente para Windows | Todos os direitos reservados
+    </div>
+    <div class="win-inset px-2.5 py-0.5 bg-[#c0c0c0] font-mono text-xs flex items-center gap-2 shrink-0" title="Hora atual">
+      <span>🔊</span>
+      <span id="taskbar-clock">00:00</span>
+    </div>
+  </footer>
+
+  <script>
+    const JOKES = [
+      "Oi! Sentiu minha falta? Eu senti falta de bananas.",
+      "Estou trabalhando muito... em ser roxo.",
+      "Você sabia que macacos adoram bananas? Eu sou suspeito.",
+      "Erro 404: banana não encontrada!",
+      "Este computador precisava de mais amizade e mais roxo.",
+      "Posso ajudar? Claro! Primeiro, vamos procurar uma banana.",
+      "Eu ia contar uma piada sobre computador, mas ela travou.",
+      "Sou um assistente virtual. Virtualmente famoso!",
+      "Calma! Eu tenho tudo sob controle. Quase tudo.",
+      "Você clicou em mim! Isso conta como carinho.",
+      "Meu esporte favorito é clicar em coisas que não existem.",
+      "BonziBuddy Remastered na área! Uhuu!"
+    ];
+
+    const speechEl = document.getElementById("bonzi-speech");
+    const voiceToggle = document.getElementById("voice-toggle");
+    const monkeySvg = document.getElementById("monkey-svg");
+    const armRight = document.getElementById("arm-right");
+    const eyesOpen = document.getElementById("eyes-open");
+    const eyesClosed = document.getElementById("eyes-closed");
+    const propBanana = document.getElementById("prop-banana");
+    const propNotes = document.getElementById("prop-notes");
+    const propMagic = document.getElementById("prop-magic");
+    const ctxMenu = document.getElementById("bonzi-context-menu");
+
+    let animTimeout = null;
+    let lastJokeIndex = -1;
+
+    function speakText(text) {
+      if (!voiceToggle || !voiceToggle.checked) return;
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "pt-BR";
+        utter.pitch = 1.15;
+        utter.rate = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function setSpeech(text) {
+      speechEl.textContent = text;
+      speakText(text);
+    }
+
+    function tellRandomJoke() {
+      let idx = Math.floor(Math.random() * JOKES.length);
+      if (idx === lastJokeIndex) idx = (idx + 1) % JOKES.length;
+      lastJokeIndex = idx;
+      setSpeech(JOKES[idx]);
+
+      monkeySvg.style.transform = "translateY(-6px)";
+      setTimeout(() => { monkeySvg.style.transform = ""; }, 160);
+    }
+
+    function resetPropsAndAnims() {
+      if (animTimeout) clearTimeout(animTimeout);
+      monkeySvg.classList.remove("anim-jump", "anim-dance");
+      monkeySvg.classList.add("anim-idle");
+      armRight.classList.remove("arm-waving");
+      propBanana.style.display = "none";
+      propNotes.style.display = "none";
+      propMagic.style.display = "none";
+    }
+
+    function triggerAnim(type) {
+      resetPropsAndAnims();
+
+      if (type === "wave") {
+        armRight.classList.add("arm-waving");
+        setSpeech("Olá! Olha meu aceno!");
+      } else if (type === "jump") {
+        monkeySvg.classList.remove("anim-idle");
+        void monkeySvg.offsetWidth;
+        monkeySvg.classList.add("anim-jump");
+        setSpeech("Uhuuu! Um pulinho!");
+      } else if (type === "banana") {
+        propBanana.style.display = "block";
+        setSpeech("Nham nham! Que banana boa!");
+      } else if (type === "dance") {
+        monkeySvg.classList.remove("anim-idle");
+        void monkeySvg.offsetWidth;
+        monkeySvg.classList.add("anim-dance");
+        propNotes.style.display = "block";
+        setSpeech("Hora de dançar!");
+      } else if (type === "magic") {
+        propMagic.style.display = "block";
+        setSpeech("Abracadabra!");
+      }
+
+      animTimeout = setTimeout(resetPropsAndAnims, 2600);
+    }
+
+    // Menu de contexto ao clicar com o botão direito no macaco
+    function showContextMenu(event) {
+      event.preventDefault();
+      const menuW = 230;
+      const menuH = 150;
+      const x = Math.min(event.clientX, window.innerWidth - menuW - 8);
+      const y = Math.min(event.clientY, window.innerHeight - menuH - 8);
+      ctxMenu.style.left = Math.max(8, x) + "px";
+      ctxMenu.style.top = Math.max(8, y) + "px";
+      ctxMenu.style.display = "block";
+    }
+
+    function hideContextMenu() {
+      ctxMenu.style.display = "none";
+    }
+
+    function contextMenuAction(action) {
+      hideContextMenu();
+      const now = new Date();
+      if (action === "joke") {
+        tellRandomJoke();
+      } else if (action === "time") {
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        setSpeech(`Agora são ${hh} horas e ${mm} minutos.`);
+      } else if (action === "date") {
+        const dd = String(now.getDate()).padStart(2, "0");
+        const mo = String(now.getMonth() + 1).padStart(2, "0");
+        const yyyy = now.getFullYear();
+        setSpeech(`Hoje é ${dd}/${mo}/${yyyy}.`);
+      } else if (action === "about") {
+        setSpeech("BonziBuddy Remastered — Seu assistente de área de trabalho para Windows!");
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!ctxMenu.contains(e.target)) hideContextMenu();
+    });
+
+    // Piscada automática
+    setInterval(() => {
+      eyesOpen.style.display = "none";
+      eyesClosed.style.display = "block";
+      setTimeout(() => {
+        eyesOpen.style.display = "block";
+        eyesClosed.style.display = "none";
+      }, 150);
+    }, 3600);
+
+    // Relógio da barra inferior
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("taskbar-clock").textContent = `${hh}:${mm}`;
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+  </script>
+</body>
+</html>
